@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xoxoju-ops.github.io/travel_guide/sitemap.xml
