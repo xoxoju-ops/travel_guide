@@ -806,7 +806,10 @@ table{border-collapse:collapse;width:100%}
 body{line-break:strict;word-break:normal}
 h1,h2,h3,h4,p,li,dt,dd,figcaption,td,th{word-break:normal}
 /* 文節（語）の途中で折り返さない */
-.nw{white-space:nowrap;word-break:keep-all}
+.nw{white-space:nowrap}
+/* 文節spanの境目では必ず改行できるようにする。
+   word-break:keep-all を .nw に付けると WebKit（iOS Safari）が
+   隣り合うspanの境目でも改行しなくなり、段落が1行のまま横に突き抜ける。 */
 /* スマホ幅だけに入れる改行（PCでは無効） */
 .sp-br{display:none}
 @media (max-width:640px){
