@@ -97,7 +97,7 @@ table{border-collapse:collapse;width:100%}
   margin-top:12px;text-wrap:balance;
   font-family:var(--serif);font-weight:600;
   font-size:clamp(26px,3.4vw,40px);
-  line-height:1.55;color:var(--ink);word-break:auto-phrase;
+  line-height:1.55;color:var(--ink);
 }
 .top-lead__title a:hover{color:var(--accent)}
 .top-lead__lead{
@@ -165,7 +165,7 @@ table{border-collapse:collapse;width:100%}
 .fcard__cat{display:block;margin-top:12px;font-size:10.5px;color:var(--accent);letter-spacing:.04em}
 .fcard__title{
   display:block;margin-top:4px;
-  font-size:15px;line-height:1.75;font-weight:500;color:var(--ink);word-break:auto-phrase;
+  font-size:15px;line-height:1.75;font-weight:500;color:var(--ink);
 }
 .fcard:hover .fcard__title{color:var(--accent)}
 .fcard__date{display:block;margin-top:6px;font-size:10.5px;color:var(--muted)}
@@ -281,7 +281,7 @@ table{border-collapse:collapse;width:100%}
 .article-head__cat{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--accent);letter-spacing:.04em}
 .article-head__cat::before{content:"";display:block;width:20px;height:2px;background:var(--accent)}
 .article-head h1{
-  margin-top:10px;word-break:auto-phrase;text-wrap:balance;
+  margin-top:10px;text-wrap:balance;
   font-family:var(--serif);font-weight:600;
   font-size:clamp(23px,3.1vw,33px);line-height:1.62;color:var(--ink);
 }
@@ -368,7 +368,7 @@ table{border-collapse:collapse;width:100%}
   margin:clamp(38px,4.6vw,52px) 0 22px;
   padding:13px 18px;
   font-family:var(--serif);font-size:clamp(18px,2.1vw,21px);font-weight:600;line-height:1.7;
-  color:var(--ink);letter-spacing:.02em;word-break:auto-phrase;
+  color:var(--ink);letter-spacing:.02em;
   background:var(--accent-soft);border-left:4px solid var(--accent);
 }
 .article-body h3{
@@ -797,26 +797,18 @@ table{border-collapse:collapse;width:100%}
 }
 
 /* ==========================================================================
-   日本語の折り返し（文節単位）— Chrome 119+ / Safari 17.4+ の auto-phrase
-   カード見出しや本文で、単語の途中（「そ/のまま」など）で切られないようにする
+   日本語の折り返し（文節単位）
+   iOS Safari（WebKit）は word-break:auto-phrase に対応しておらず、
+   実機では「空／港」「思／っているより」のように語の途中で切れていた。
+   そこでビルド時に、文節を <span class="nw"> で包んで折り返し位置を制御する
+   （_src/jpwrap.py）。ここでは、その前提を支える指定だけを置く。
    ========================================================================== */
-.article-body p,
-.article-body li,
-.article-head__lead,
-.article-head h1,
-.summary__list li,
-.summary__who,
-.toc li,
-.faq__q,
-.faq__a,
-.top-lead__lead,
-.top-latest__ttl,
-.fcard__title,
-.cat-list__desc,
-.flow__desc,
-.flow__name,
-.related .card__title,
-.page-body p,
-.page-body li,
-.pick__lead,
-.note p{word-break:auto-phrase}
+body{line-break:strict;word-break:normal}
+h1,h2,h3,h4,p,li,dt,dd,figcaption,td,th{word-break:normal}
+/* 文節（語）の途中で折り返さない */
+.nw{white-space:nowrap;word-break:keep-all}
+/* スマホ幅だけに入れる改行（PCでは無効） */
+.sp-br{display:none}
+@media (max-width:640px){
+  .sp-br{display:inline}
+}
