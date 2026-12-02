@@ -408,6 +408,8 @@ table{border-collapse:collapse;width:100%}
 /* figures */
 .article-figure{margin:0 0 clamp(28px,3.4vw,38px)}
 .article-figure img{width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--tint)}
+.article-figure picture{display:block}
+.article-figure picture img{aspect-ratio:auto;object-fit:contain;background:transparent}
 .article-figure figcaption,.figure-caption{
   margin-top:8px;font-size:10.5px;line-height:1.85;color:var(--muted);
 }
@@ -776,12 +778,13 @@ table{border-collapse:collapse;width:100%}
   .table-wrap tr.hl{background:#f2f6f3}
   .table-wrap tbody tr:nth-child(even) td{background:transparent}
   .table-wrap td{
-    display:block;border:0;padding:2px 13px;font-size:13px;line-height:1.75;text-align:left;
+    display:block;border:0;padding:3px 13px;font-size:13px;line-height:1.75;text-align:left;
   }
+  .table-wrap td + td{margin-top:3px}
   .table-wrap td>.tdv{display:block}
   .table-wrap td::before{
     content:attr(data-label);display:block;max-width:none;margin-bottom:1px;
-    font-size:10px;line-height:1.6;letter-spacing:.02em;color:var(--muted);
+    font-size:10px;line-height:1.6;letter-spacing:.02em;color:var(--muted);margin-bottom:2px;
   }
   .table-wrap td:first-child{padding:4px 13px 6px;font-size:14px;font-weight:700;color:var(--ink)}
   .table-wrap td:first-child::before{display:none}
