@@ -1,0 +1,5 @@
+*.pyc
+__pycache__/
+_src/
+_shots/
+HANDOVER.md
